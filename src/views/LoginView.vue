@@ -4,7 +4,7 @@
       <h1 class="text-2xl font-semibold mb-6 text-center text-black">Login</h1>
 
       <form @submit.prevent="onSubmit" class="space-y-4">
-        <div>
+        <div class="relative">
           <label class="block text-sm font-medium mb-1 text-black"> Username </label>
           <input
             v-model="username"
@@ -13,6 +13,9 @@
             autocomplete="username"
             required
           />
+          <button v-show="isNameShow" type="button" @click="username = ''" class="absolute right-3 top-1/2 text-slate-500 hover:text-slate-800" aria-label="Clear username">
+            <Icon icon="heroicons-outline:x-circle" class="w-5 h-5" />
+          </button>
         </div>
 
         <div class="relative">
@@ -25,7 +28,7 @@
             required
           />
           <button
-            v-show="isShow"
+            v-show="isPwdShow"
             type="button"
             @click="togglePassword"
             class="absolute right-3 top-1/2 text-slate-500 hover:text-slate-800"
@@ -98,5 +101,6 @@ const togglePassword = () => {
   showPassword.value = !showPassword.value
 }
 
-const isShow = computed(() => password.value.length > 0)
+const isPwdShow = computed(() => password.value.length > 0)
+const isNameShow = computed(() => username.value.length > 0)
 </script>

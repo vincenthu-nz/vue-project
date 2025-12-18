@@ -39,7 +39,6 @@ export const useUserStore = defineStore('user', () => {
     console.log('setLogin user =', user.value)
   }
 
-  /** 退出登录（Cookie 交给后端清除；无论后端成功与否都清前端） */
   async function logout() {
     try {
       await axios.post(`${API_BASE}${API.LOGOUT}`, null, { withCredentials: true })
@@ -50,16 +49,12 @@ export const useUserStore = defineStore('user', () => {
     }
   }
 
-  /** 应用启动或刷新时：通过 Cookie 调后端 profile，填充 user */
   async function hydrateFromServer() {
     try {
       const res = await axios.get(`${API_BASE}${API.USER}`, {
         withCredentials: true,
       })
 
-      // 你注释写的是 { code, data: { user: { … } } }，
-      // 但你原代码其实是 this.user = res.data.data
-      // 这里做一个更稳的兼容：
       const payload = res.data
       if (payload?.code === 0 && payload?.data) {
         user.value = payload.data.user ?? payload.data
